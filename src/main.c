@@ -10,8 +10,8 @@
 
 //set stack size and priority
 #define STACK_SIZE 1024
-#define PRIORITY_B 3
-#define PRIORITY_A 3
+#define PRIORITY_B 2
+#define PRIORITY_A 5
 
 
 //Thread Init
@@ -31,15 +31,19 @@ static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED_NODE, gpios);
 
 void task_a(void *p1, void *p2, void *p3){
     while (1){
-        printk("Thread From A\n");
-        
+        k_sched_lock();
+        printk("START A ");
+        for (volatile int i =0 ;i < 50000000;i++){
+           
+        }
+        k_sched_unlock();
     }
 }
 
 void task_b(void *p1, void *p2, void *p3){
     while(1){
     printk("Thread From B\n");
-       
+       k_sleep(K_MSEC(500));
     }
 }
 
