@@ -839,11 +839,11 @@
     "CONFIG_TIMESLICE_SIZE",
     "y",
     "int",
-    "20",
-    "default",
+    "10",
+    "assign",
     [
-      "/workdir/zephyrproject/zephyr/kernel/Kconfig",
-      560
+      "/workdir/Zephyr-Learning/prj.conf",
+      2
     ]
   ],
   [
@@ -3377,10 +3377,10 @@
     "y",
     "bool",
     "y",
-    "default",
+    "assign",
     [
-      "/workdir/zephyrproject/zephyr/kernel/Kconfig",
-      552
+      "/workdir/Zephyr-Learning/prj.conf",
+      1
     ]
   ],
   [
