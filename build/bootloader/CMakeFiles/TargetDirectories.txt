@@ -1,0 +1,3 @@
+/workdir/Zephyr-Learning/build/bootloader/CMakeFiles/boot_stage2.dir
+/workdir/Zephyr-Learning/build/bootloader/CMakeFiles/edit_cache.dir
+/workdir/Zephyr-Learning/build/bootloader/CMakeFiles/rebuild_cache.dir

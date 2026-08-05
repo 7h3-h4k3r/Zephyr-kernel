@@ -1,0 +1,455 @@
+1. all three thread run's ? which is first print 
+
+Thread A                                                                             
+Thread B                                                                             
+Thread C                                                                             
+Thread A                                                                             
+Thread B                                                                             
+Thread C  
+
+
+2.change the thrad creation order  B,A,C ? which is first print 
+
+*** Booting Zephyr OS build v4.4.0-10213-gca0da250b5b1 ***                           
+Thread B                                                                             
+Thread A                                                                             
+Thread C                                                                             
+Thread B                                                                             
+Thread A                                                                             
+Thread C                                                                             
+
+3.change sleep time in the C Thead 500ms , what happens?
+
+�*** Booting Zephyr OS build v4.4.0-10213-gca0da250b5b1 ***                          
+Thread B                                                                             
+Thread A                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread B                                                                             
+Thread A                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread B                                                                             
+Thread A                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread B                                                                             
+Thread A                                                                             
+Thread C                                                                             
+Thread C       
+
+
+4.Remove complety k_sleep in one thread , what happen ? 
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread A // thread a                                                                            
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread B   Thread B                                                                          
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C
+
+Threa��*** Booting Zephyr OS build v4.4.0-10213-gca0da250b5b1 ***                    
+Thread B                                                                             
+Thread A                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C                                                                             
+Thread C  
+
+ZEPHYR KERNEL  k_yield() 
+
+
+I  was experiment with zephyr kernel thread scheduling , and i  learned about the k_yield() , However  i observed behavior that seem different from what the zephyr documentation describe ,i created two  Threads and i  called  threads thread_a  , thread_b its simply print sting 'From thread A' , ' From Thread B' both have a  same priority(Cooperative) -1 both threads also call k_yield() inside the infinite loop
+according to the documentation .
+ i expected the scheduler to switch between the two thread since they have the same cooperative priority and both voluntarily yield the CPU 
+
+but  , in my experiment , which ever thread start first continues to run and other thread never get CPU, if thread_a start first only "FORM THREAD A " Is printed if thread_b is start fist only FROM THREAD B is printed 
+
+has anyone else observer the behavior ? am i missing a scheduler  conf or could this be a change or  issue in the zephyr version iam using ?
+
+GIT-LINK : 
+ 
+Zephyr official document said : [link](https://docs.zephyrproject.org/latest/doxygen/html/group__thread__apis.html#ga08a3484c33444ecedc2d71d78495a295)
+
+k_yield()
+void k_yield 	( 	void 		) 	
+
+Yield the current thread.
+
+This routine causes the current thread to yield execution to another thread of the same or higher priority. If there are no other ready threads of the same or higher priority, the routine returns immediately.
+
+
+
+ 
+
