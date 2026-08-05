@@ -2934,7 +2934,7 @@ Many beginners confuse these three. After this lesson, you won't.
 
 ---
 
-# Lesson 7 – Scheduler Lock (`k_sched_lock()` / `k_sched_unlock()`)
+# Lesson 7 – Scheduler Lock (`k_sched_lock()` / `k_sched_unlock()`) && 8 
 
 ## Why do we need Scheduler Lock?
 
@@ -3465,6 +3465,641 @@ Compare the output and think about **why** each behaves differently.
 * Keep locked sections **short** to avoid hurting system responsiveness.
 
 ---
+Yes! 👍 Good catch.
+
+I accidentally swapped **Context Switching** and **CPU Idle**. Your roadmap is the correct order.
+
+```text
+✅ Lesson 1  Why do we need a scheduler?
+✅ Lesson 2  What is a thread?
+✅ Lesson 3  Thread States
+✅ Lesson 4  Priority Scheduling
+✅ Lesson 5  Cooperative Scheduling
+✅ Lesson 6  Preemptive Scheduling
+✅ Lesson 7  Time Slicing
+✅ Lesson 8  Scheduler Lock
+
+➡ Lesson 9  CPU Idle
+➡ Lesson 10 Context Switching
+➡ Lesson 11 Advanced Scheduler Options
+```
+
+---
+
+# Lesson 9 – CPU Idle
+
+This lesson is not about **threads**.
+
+It is about **what the CPU does when there is absolutely nothing to execute.**
+
+---
+
+# First Question
+
+Imagine your program.
+
+```text
+Thread A
+
+↓
+
+k_sleep(5 sec)
+```
+
+Thread B
+
+```text
+↓
+
+k_sleep(3 sec)
+```
+
+Thread C
+
+```text
+↓
+
+Waiting on semaphore
+```
+
+Question:
+
+**What should the CPU do now?**
+
+Options:
+
+```text
+1. Keep executing useless instructions forever.
+
+2. Go to sleep and save power.
+```
+
+Obviously,
+
+```text
+Go to sleep.
+```
+
+This is called
+
+# CPU Idle
+
+---
+
+# What is CPU Idle?
+
+CPU Idle means
+
+> **"There is no useful work to do, so stop executing instructions until an interrupt wakes me up."**
+
+Instead of
+
+```text
+CPU
+
+↓
+
+while(1)
+{
+}
+```
+
+which wastes power,
+
+the processor enters a **low-power mode**.
+
+---
+
+# Who normally calls `k_cpu_idle()`?
+
+Most beginners think
+
+> "My application should call it."
+
+Actually...
+
+**No.**
+
+Normally, **Zephyr's Idle Thread** calls it automatically.
+
+You don't have to do anything.
+
+---
+
+# What is the Idle Thread?
+
+When Zephyr boots, it creates a special thread.
+
+```text
+High Priority Threads
+
+↓
+
+Normal Threads
+
+↓
+
+Low Priority Threads
+
+↓
+
+Idle Thread
+```
+
+The Idle Thread has one job:
+
+```text
+If nobody is ready,
+
+↓
+
+Sleep the CPU.
+```
+
+---
+
+# Visual
+
+Suppose
+
+```text
+Sensor Thread
+
+↓
+
+Sleeping
+```
+
+MQTT
+
+```text
+↓
+
+Waiting
+```
+
+LCD
+
+```text
+↓
+
+Sleeping
+```
+
+Ready Queue
+
+```text
+Empty
+```
+
+Scheduler says
+
+```text
+Nobody is Ready
+
+↓
+
+Run Idle Thread
+
+↓
+
+Idle Thread calls
+
+k_cpu_idle();
+```
+
+CPU enters low-power mode.
+
+---
+
+# How does the CPU wake up?
+
+Suppose after 2 seconds
+
+```text
+SysTick Interrupt
+```
+
+or
+
+```text
+GPIO Interrupt
+```
+
+or
+
+```text
+UART Interrupt
+```
+
+occurs.
+
+The interrupt wakes the CPU.
+
+Example:
+
+```text
+CPU Sleeping
+
+↓
+
+GPIO Interrupt
+
+↓
+
+CPU wakes
+
+↓
+
+ISR executes
+
+↓
+
+Scheduler checks Ready Queue
+
+↓
+
+Runs next thread
+```
+
+---
+
+# Experiment 1
+
+Create one thread.
+
+```c
+while (1)
+{
+    printk("Working\n");
+
+    k_sleep(K_SECONDS(5));
+}
+```
+
+During those 5 seconds:
+
+```text
+Your Thread
+
+↓
+
+Sleeping
+```
+
+Scheduler
+
+```text
+↓
+
+Idle Thread
+```
+
+Idle Thread
+
+```text
+↓
+
+k_cpu_idle()
+```
+
+The CPU stays in low-power mode until the sleep timer expires.
+
+---
+
+# Why not Busy Wait?
+
+Suppose you want to wait 5 seconds.
+
+Method 1
+
+```c
+k_sleep(K_SECONDS(5));
+```
+
+CPU
+
+```text
+↓
+
+Other threads execute
+
+↓
+
+Eventually Idle
+
+↓
+
+Power Saved
+```
+
+---
+
+Method 2
+
+```c
+k_busy_wait(5000000);
+```
+
+CPU
+
+```text
+Busy
+
+Busy
+
+Busy
+
+Busy
+```
+
+Power consumption stays high.
+
+No opportunity for CPU sleep.
+
+---
+
+# `k_sleep()` vs `k_cpu_idle()`
+
+Many beginners confuse these.
+
+## `k_sleep()`
+
+```text
+Current thread sleeps.
+```
+
+Example
+
+```c
+k_sleep(K_SECONDS(2));
+```
+
+Only **your thread** sleeps.
+
+The CPU may continue running other threads.
+
+---
+
+## `k_cpu_idle()`
+
+```text
+Entire CPU sleeps.
+```
+
+Only possible when there is no runnable work (or in special application designs).
+
+---
+
+# When should we call `k_cpu_idle()` ourselves?
+
+Almost never.
+
+Normally:
+
+```text
+Scheduler
+
+↓
+
+Idle Thread
+
+↓
+
+k_cpu_idle()
+```
+
+Automatic.
+
+---
+
+You call it only in **special embedded applications** where your thread itself is acting like the idle loop.
+
+Example from the documentation:
+
+```c
+for (;;)
+{
+    if (event_available())
+    {
+        process_event();
+    }
+
+    k_cpu_idle();
+}
+```
+
+This pattern is uncommon in normal Zephyr applications.
+
+---
+
+# What is `k_cpu_atomic_idle()`?
+
+Suppose
+
+```text
+Check Semaphore
+
+↓
+
+Not available
+
+↓
+
+CPU Idle
+```
+
+Problem:
+
+An interrupt might occur **between** checking the semaphore and entering idle.
+
+```text
+Check Semaphore
+
+↓
+
+Interrupt occurs
+
+↓
+
+Semaphore becomes available
+
+↓
+
+CPU goes Idle anyway
+```
+
+Now the CPU sleeps even though work is ready.
+
+That's a race condition.
+
+---
+
+Solution
+
+```c
+k_cpu_atomic_idle();
+```
+
+It makes
+
+```text
+Interrupt Unlock
+
++
+
+CPU Idle
+```
+
+happen as one atomic operation.
+
+No race condition.
+
+---
+
+# Real IoT Example
+
+Your **Aura IoT Platform**
+
+Threads
+
+```text
+Temperature
+
+MQTT
+
+OLED
+
+Logger
+```
+
+Temperature
+
+```text
+↓
+
+Sleep 2 sec
+```
+
+MQTT
+
+```text
+↓
+
+Waiting
+```
+
+OLED
+
+```text
+↓
+
+Sleep
+```
+
+Logger
+
+```text
+↓
+
+Sleep
+```
+
+Ready Queue
+
+```text
+Empty
+```
+
+Scheduler runs
+
+```text
+Idle Thread
+```
+
+Idle Thread
+
+```c
+k_cpu_idle();
+```
+
+Current drops because the MCU enters a low-power state.
+
+After 2 seconds:
+
+```text
+Timer Interrupt
+
+↓
+
+Temperature Thread Ready
+
+↓
+
+Wake CPU
+
+↓
+
+Scheduler
+
+↓
+
+Temperature Thread
+```
+
+---
+
+# Experiment 2 (Power Observation)
+
+Write one thread:
+
+```c
+while (1)
+{
+    printk("LED ON\n");
+
+    gpio_pin_toggle_dt(&led);
+
+    k_sleep(K_SECONDS(2));
+}
+```
+
+Observe:
+
+* During the `k_sleep()`, your thread is asleep.
+* If no other threads are runnable, the Idle Thread runs and the CPU can enter a low-power state.
+* On boards that support power measurement, you can often observe lower current consumption during this period.
+
+---
+
+# Summary
+
+| API                   | Purpose                                       |
+| --------------------- | --------------------------------------------- |
+| `k_sleep()`           | Sleep the current thread.                     |
+| `k_busy_wait()`       | Delay while keeping the CPU busy.             |
+| `k_cpu_idle()`        | Put the CPU into a low-power idle state.      |
+| `k_cpu_atomic_idle()` | Safely idle the CPU without a race condition. |
+
+---
+
+# What you've learned so far
+
+```text
+Scheduler
+│
+├── Thread Creation ✅
+├── Thread States ✅
+├── Priority Scheduling ✅
+├── Cooperative Scheduling ✅
+├── Preemptive Scheduling ✅
+├── Time Slicing ✅
+├── Scheduler Lock ✅
+└── CPU Idle ✅
+```
+
+---
+
 
 # Next Lesson – Context Switching (The Magic Behind Scheduling)
 
